@@ -6,11 +6,13 @@ from unittest.mock import patch
 
 from ontomem.merger import MergeStrategy
 from pydantic import BaseModel
-from typer.testing import CliRunner
+from typer.testing import CliRunner, Result
 
 from hyperextract.cli.cli import app
 from hyperextract.types import AutoGraph, AutoList, AutoModel
 from tests.mocks import MockChatModel, MockEmbeddings
+
+TagKA = AutoList | AutoModel | AutoGraph
 
 runner = CliRunner()
 
@@ -38,7 +40,7 @@ class _Edge(BaseModel):
     description: str = ""
 
 
-def _clients():
+def _clients() -> tuple[MockChatModel, MockEmbeddings]:
     return MockChatModel(), MockEmbeddings()
 
 
@@ -91,7 +93,7 @@ def _dump_graph_ka(tmp_path: Path) -> tuple[Path, AutoGraph]:
     return ka_dir, ka
 
 
-def _invoke_tag(ka_dir: Path, ka, args: list[str]):
+def _invoke_tag(ka_dir: Path, ka: TagKA, args: list[str]) -> Result:
     with patch("hyperextract.cli.cli.Template.create", return_value=ka):
         return runner.invoke(app, ["tag", str(ka_dir), *args])
 
