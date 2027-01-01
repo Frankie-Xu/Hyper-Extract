@@ -1188,6 +1188,19 @@ def tag(
     ka = Template.create(template, lang)
     ka.load(path)
 
+    # AutoList/AutoModel have no source ledger; fail with a readable error
+    # instead of AttributeError on sources()/tag_source()/source_tags().
+    if not (
+        hasattr(ka, "sources")
+        and hasattr(ka, "source_tags")
+        and hasattr(ka, "tag_source")
+    ):
+        console.print(
+            f"[red]Error:[/red] {type(ka).__name__} knowledge abstracts "
+            "have no source ledger."
+        )
+        raise typer.Exit(1)
+
     if list_sources:
         table = Table(title="Source Ledger")
         table.add_column("Source ID", style="cyan")
