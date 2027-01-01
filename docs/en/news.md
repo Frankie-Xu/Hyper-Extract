@@ -4,6 +4,21 @@ Release notes and highlights. For a complete changelog, see the [GitHub releases
 
 ---
 
+## v0.12.0 — Nested Directory Support
+
+- **📁 Recursive directory mode** — `he parse` / `he feed` now recurse into nested subdirectories; per-file source ids are paths relative to the walk root (e.g. `sub/overview.md`), so same-named files in different subdirectories no longer collide in the provenance ledger. *(#205)*
+- **↩️ `--flat`** — restore the previous top-level-only scan.
+
+---
+
+## v0.11.2 — llm.buzz and CloudGPU Presets + Provider Docs Cleanup
+
+- **🔌 llm.buzz preset ships** — the v0.11.1 notes incorrectly listed llm.buzz as included; this release actually lands it (vendor-prefixed ids, LLM only, `LLM_BUZZ_API_KEY`). *(#194)*
+- **🔌 CloudGPU preset completed** — the missing `default_embedder` key is filled in, and the preset table tests now require it. *(#193 follow-up)*
+- **📚 Provider docs cleanup** — provider-system and config guides are de-duplicated and completed (Atlas Cloud / Runcrate / Cerebras / Mistral / Moonshot / CloudGPU / llm.buzz each appear once).
+
+---
+
 ## v0.11.1 — Provider Presets Shipping (0.11.0 packaging correction)
 
 - **🔌 Provider presets actually ship** — the v0.11.0 tag went out before the preset merges landed, so its release notes were ahead of its contents. v0.11.1 includes them: **API Route**, **Runcrate**, **Atlas Cloud**, **Cheaper Inference**, **Ollama**, **CloudGPU**, **llm.buzz** — plus all fixes below.
